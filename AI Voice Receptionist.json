@@ -1,0 +1,64 @@
+{
+  "name": "AI Voice Receptionist",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "voice-agent",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -336,
+        -192
+      ],
+      "id": "07d40dd5-3fa4-45cc-ae2d-78feb260844c",
+      "name": "Webhook",
+      "webhookId": "432e7f99-7980-48cc-b6b8-aeb1850f9857"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"results\": [\n    {\n      \"toolCallId\": \"{{ $json.body.message.toolCalls[0].id }}\",\n      \"result\": \"Success! n8n is connected to Vapi.\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        80,
+        -80
+      ],
+      "id": "bd570a7f-a748-43db-b078-849b5acd19ad",
+      "name": "Respond to Webhook",
+      "alwaysOutputData": false
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5db47ad0-1210-4b70-99f7-3bdee3b6d8ff",
+  "meta": {
+    "instanceId": "cd93847c703ec52d86008e4fc949d953914d87b5909791efe40439e8705dda80"
+  },
+  "nodeGroups": [],
+  "id": "ByJ0BtAag29m0mYZ",
+  "tags": []
+}
